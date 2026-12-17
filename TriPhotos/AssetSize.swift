@@ -19,7 +19,6 @@ enum AssetSize {
         let f = ByteCountFormatter()
         f.allowedUnits = [.useMB, .useGB]
         f.countStyle = .file
-        f.locale = Locale(identifier: "fr_FR")
         return f.string(fromByteCount: bytes)
     }
 }
