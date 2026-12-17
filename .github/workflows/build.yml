@@ -12,7 +12,10 @@ jobs:
       - name: Installer XcodeGen
         run: brew install xcodegen
       - name: Générer le projet Xcode
-        run: xcodegen generate
+        run: |
+          xcodegen generate
+          # Format de projet lisible par Xcode 14 et plus (le projet n'utilise aucune fonction récente)
+          sed -i '' -E 's/objectVersion = [0-9]+;/objectVersion = 56;/; s/preferredProjectObjectVersion = [0-9]+;/preferredProjectObjectVersion = 56;/' TriPhotos.xcodeproj/project.pbxproj
       - name: Compiler
         run: |
           set -o pipefail
