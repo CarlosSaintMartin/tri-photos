@@ -3,7 +3,8 @@ import Photos
 
 struct TriView: View {
     @EnvironmentObject var model: TriModel
-    @State private var offsetX: CGFloat = 0
+    @GestureState private var dragX: CGFloat = 0
+    @State private var flyX: CGFloat = 0
     @State private var crossed = false
     @State private var busy = false
     @State private var showFilters = false
@@ -23,6 +24,7 @@ struct TriView: View {
             bottomBar
         }
         .background(Color.black)
+        .onChange(of: dragX) { _, v in if v == 0 { crossed = false } }
         .sheet(isPresented: $showFilters) { FilterSheet() }
         .sheet(isPresented: $showBasket) { BasketView() }
         .sheet(item: $shareFile) { file in ShareSheet(items: [file.url]) }
@@ -47,6 +49,7 @@ struct TriView: View {
                         .padding(.vertical, 7)
                         .background(.white.opacity(0.15), in: Capsule())
                 }
+                .disabled(busy)
                 Spacer()
             }
             if model.authStatus == .limited {
@@ -79,7 +82,7 @@ struct TriView: View {
                 }
                 .frame(width: 60, height: 50)
             }
-            .disabled(model.current == nil || preparingShare)
+            .disabled(model.current == nil || preparingShare || busy)
             .accessibilityLabel("Partager")
             Spacer()
             Button { showBasket = true } label: {
@@ -95,6 +98,7 @@ struct TriView: View {
                     }
                 }
             }
+            .disabled(busy)
             .accessibilityLabel("Panier")
         }
         .foregroundStyle(.white)
@@ -136,6 +140,7 @@ struct TriView: View {
     }
 
     private func card(_ asset: PHAsset, width: CGFloat) -> some View {
+        let offsetX = dragX + flyX
         let progress = min(abs(offsetX) / (width * threshold), 1)
         let keep = offsetX > 0
         return PhotoCard(asset: asset)
@@ -154,37 +159,40 @@ struct TriView: View {
             .rotationEffect(.degrees(Double(offsetX / width) * 6))
             .gesture(
                 DragGesture(minimumDistance: 12)
+                    .updating($dragX) { v, state, _ in
+                        if !busy { state = v.translation.width }
+                    }
                     .onChanged { v in
                         guard !busy else { return }
-                        offsetX = v.translation.width
-                        let over = abs(offsetX) >= width * threshold
+                        let over = abs(v.translation.width) >= width * threshold
                         if over && !crossed {
                             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                         }
                         crossed = over
                     }
-                    .onEnded { _ in
+                    .onEnded { v in
                         guard !busy else { return }
-                        if crossed {
-                            fly(width: width)
-                        } else {
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) { offsetX = 0 }
-                        }
+                        let tx = v.translation.width
                         crossed = false
+                        flyX = tx
+                        if abs(tx) >= width * threshold {
+                            fly(asset, direction: tx > 0 ? 1 : -1, width: width)
+                        } else {
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) { flyX = 0 }
+                        }
                     }
             )
     }
 
-    private func fly(width: CGFloat) {
-        let dir: CGFloat = offsetX > 0 ? 1 : -1
+    private func fly(_ asset: PHAsset, direction dir: CGFloat, width: CGFloat) {
         busy = true
-        withAnimation(.easeIn(duration: 0.18)) { offsetX = dir * width * 1.3 }
+        withAnimation(.easeIn(duration: 0.18)) { flyX = dir * width * 1.3 }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 190_000_000)
-            model.swipe(dir > 0 ? .keep : .trash)
+            model.swipe(dir > 0 ? .keep : .trash, asset)
             var t = Transaction()
             t.disablesAnimations = true
-            withTransaction(t) { offsetX = 0 }
+            withTransaction(t) { flyX = 0 }
             busy = false
         }
     }

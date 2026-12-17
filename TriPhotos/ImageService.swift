@@ -17,8 +17,15 @@ final class ImageService {
         return CGSize(width: b.width * s, height: b.height * s)
     }
 
+    private var cached: [PHAsset] = []
+
     func prefetch(_ assets: [PHAsset]) {
-        manager.stopCachingImagesForAllAssets()
+        let ids = Set(assets.map(\.localIdentifier))
+        let old = cached.filter { !ids.contains($0.localIdentifier) }
+        if !old.isEmpty {
+            manager.stopCachingImages(for: old, targetSize: screenSize, contentMode: .aspectFit, options: options)
+        }
+        cached = assets
         manager.startCachingImages(for: assets, targetSize: screenSize,
                                    contentMode: .aspectFit, options: options)
     }

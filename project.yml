@@ -36,4 +36,5 @@ targets:
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         SWIFT_VERSION: "5.0"
         CODE_SIGN_STYLE: Automatic
+        # À remplir avec le Team ID de Charles (10 caractères), sinon la compilation efface l'équipe choisie dans Xcode :
         DEVELOPMENT_TEAM: ""

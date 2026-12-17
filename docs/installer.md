@@ -27,6 +27,10 @@ Version de l'iPhone : Réglages > Général > Informations > Version iOS (il fau
 3. Si l'app refuse de s'ouvrir (« développeur non approuvé ») : sur l'iPhone, Réglages > Général > **VPN et gestion de l'appareil** > ton compte > Faire confiance. Puis relance ▶.
 4. Au premier lancement, autorise l'accès aux photos (« Autoriser l'accès à toutes les photos »).
 
+### Me donner ton Team ID (une seule fois)
+Après avoir choisi ton équipe, lis son identifiant : dans Xcode, cible **TriPhotos > Build Settings**, tape « Development Team » dans la recherche : la valeur de 10 caractères (lettres et chiffres, par ex. `AB12CD34EF`) est ton Team ID. Envoie-le-moi : je l'inscris dans le projet, et tu n'auras plus à rechoisir l'équipe après chaque mise à jour.
+En attendant : si GitHub Desktop signale `project.pbxproj` modifié au moment de récupérer une mise à jour, clique **Discard changes** (clic droit sur le fichier), fais Pull, puis re-choisis l'équipe dans Signing & Capabilities.
+
 ## Mettre à jour (quand je corrige ou ajoute quelque chose)
 1. GitHub Desktop : bouton **Fetch origin**, puis **Pull origin**.
 2. Xcode : **▶**.

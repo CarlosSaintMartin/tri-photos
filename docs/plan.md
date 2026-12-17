@@ -20,7 +20,7 @@
 
 ## Architecture (raison de chaque choix)
 - **SwiftUI + PhotoKit, iOS 17 minimum** : seule façon de supprimer des photos ; natif = fluide. Expo et web écartés.
-- **Projet créé une fois par Charles dans Xcode** (dossier synchronisé) : chaque fichier .swift ajouté par l'IA est compilé sans toucher au projet. Écrire le projet à la main ou XcodeGen : écartés (fragiles / outil en plus).
+- **Projet généré par XcodeGen, la CI le fabrique** (`project.yml` → `TriPhotos.xcodeproj`, committé sur main par GitHub Actions) : Charles n'a rien à créer, il ouvre le .xcodeproj après un Pull. Le Team ID est inscrit dans `project.yml` (sinon la régénération efface l'équipe choisie dans Xcode). Projet écrit au format 56 (lisible dès Xcode 14).
 - **Compilation automatique GitHub Actions** (Mac GitHub, simulateur, sans signature) à chaque push : l'IA lit les erreurs et corrige avant que Charles récupère le code. Nécessite le dépôt public (quota illimité). La « logique testable sur Linux » de l'architecte est abandonnée (pas de Swift ici, doublon de la CI).
 - **Mémoire** : les photos gardées vont dans l'album « Triées » de Photos (survit à une réinstallation, visible dans Photos, pas caché) ; le panier dans un petit fichier JSON local ; le filtre dans UserDefaults.
 - **Taille des photos** : clé non documentée `fileSize`, lue avec protection (si absente → pas de chiffre), affichée « ≈ ».

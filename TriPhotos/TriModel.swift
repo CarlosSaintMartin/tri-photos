@@ -29,6 +29,7 @@ final class TriModel: ObservableObject {
     private var history: [Entry] = []
     private var sizeCache: [String: Int64] = [:]
     private var bytesGeneration = 0
+    private var rebuildGeneration = 0
     private var albumTask: Task<Void, Never>?
     private let store = BasketStore()
 
@@ -68,25 +69,34 @@ final class TriModel: ObservableObject {
 
     func rebuild() {
         phase = .loading
-        keptIDs = []
-        if let album = findAlbum() {
-            PHAsset.fetchAssets(in: album, options: nil).enumerateObjects { a, _, _ in
-                self.keptIDs.insert(a.localIdentifier)
+        current = nil
+        rebuildGeneration += 1
+        let generation = rebuildGeneration
+        Task {
+            // Laisse finir les ajouts à l'album en cours, et l'écran afficher le chargement.
+            await albumTask?.value
+            await Task.yield()
+            guard generation == rebuildGeneration else { return }
+            keptIDs = []
+            if let album = findAlbum() {
+                PHAsset.fetchAssets(in: album, options: nil).enumerateObjects { a, _, _ in
+                    self.keptIDs.insert(a.localIdentifier)
+                }
             }
+            let r = PHAsset.fetchAssets(with: filter.fetchOptions())
+            result = r
+            order = Array(0..<r.count).shuffled()
+            cursor = 0
+            upcoming = []
+            history = []
+            canUndo = false
+            if r.count == 0 {
+                current = nil
+                phase = .empty
+                return
+            }
+            advance()
         }
-        let r = PHAsset.fetchAssets(with: filter.fetchOptions())
-        result = r
-        order = Array(0..<r.count).shuffled()
-        cursor = 0
-        upcoming = []
-        history = []
-        canUndo = false
-        if r.count == 0 {
-            current = nil
-            phase = .empty
-            return
-        }
-        advance()
     }
 
     private func fillUpcoming() {
@@ -113,8 +123,8 @@ final class TriModel: ObservableObject {
         ImageService.shared.prefetch(upcoming)
     }
 
-    func swipe(_ decision: Decision) {
-        guard let asset = current else { return }
+    func swipe(_ decision: Decision, _ target: PHAsset) {
+        guard let asset = current, asset.localIdentifier == target.localIdentifier else { return }
         history.append(Entry(asset: asset, decision: decision))
         canUndo = true
         switch decision {
@@ -250,10 +260,16 @@ final class TriModel: ObservableObject {
     }
 
     func deleteBasket() async {
-        let items = basket
-        guard !items.isEmpty, !isDeleting else { return }
+        guard !basket.isEmpty, !isDeleting else { return }
         isDeleting = true
         defer { isDeleting = false }
+        // Ne garde que les éléments qui existent encore dans la photothèque.
+        let existing = Self.fetchExisting(basket.map(\.localIdentifier))
+        basket.removeAll { existing[$0.localIdentifier] == nil }
+        saveBasket()
+        updateBytes()
+        let items = basket.compactMap { existing[$0.localIdentifier] }
+        guard !items.isEmpty else { return }
         do {
             try await PHPhotoLibrary.shared().performChanges {
                 PHAssetChangeRequest.deleteAssets(items as NSArray)
@@ -264,36 +280,48 @@ final class TriModel: ObservableObject {
             }
             return
         }
-        var remaining = Set<String>()
-        PHAsset.fetchAssets(withLocalIdentifiers: items.map(\.localIdentifier), options: nil)
-            .enumerateObjects { a, _, _ in remaining.insert(a.localIdentifier) }
-        basket.removeAll { !remaining.contains($0.localIdentifier) }
+        let remaining = Self.fetchExisting(items.map(\.localIdentifier))
+        basket.removeAll { remaining[$0.localIdentifier] == nil }
         saveBasket()
         updateBytes()
         loadMonths()
         rebuild()
     }
 
+    private static func fetchExisting(_ ids: [String]) -> [String: PHAsset] {
+        var found: [String: PHAsset] = [:]
+        PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil).enumerateObjects { a, _, _ in
+            found[a.localIdentifier] = a
+        }
+        return found
+    }
+
     // MARK: Mois
 
+    /// Mois qui contiennent des photos (les 240 plus récents).
     func loadMonths() {
-        let o = PHFetchOptions()
-        o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
-        o.fetchLimit = 1
-        guard let oldest = PHAsset.fetchAssets(with: o).firstObject?.creationDate else {
-            months = []
-            return
+        Task {
+            let list = await Task.detached(priority: .utility) { () -> [PhotoFilter] in
+                let o = PHFetchOptions()
+                o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+                let r = PHAsset.fetchAssets(with: o)
+                let cal = Calendar.current
+                var out: [PhotoFilter] = []
+                var last = -1
+                r.enumerateObjects { a, _, stop in
+                    guard let d = a.creationDate else { return }
+                    let c = cal.dateComponents([.year, .month], from: d)
+                    guard let y = c.year, let m = c.month else { return }
+                    let key = y * 12 + m
+                    if key != last {
+                        last = key
+                        out.append(.month(year: y, month: m))
+                        if out.count >= 240 { stop.pointee = true }
+                    }
+                }
+                return out
+            }.value
+            months = list
         }
-        let cal = Calendar.current
-        let now = cal.dateComponents([.year, .month], from: Date())
-        let old = cal.dateComponents([.year, .month], from: oldest)
-        guard var y = now.year, var m = now.month, let oy = old.year, let om = old.month else { return }
-        var list: [PhotoFilter] = []
-        while y * 12 + m >= oy * 12 + om && list.count < 1200 {
-            list.append(.month(year: y, month: m))
-            m -= 1
-            if m == 0 { m = 12; y -= 1 }
-        }
-        months = list
     }
 }
