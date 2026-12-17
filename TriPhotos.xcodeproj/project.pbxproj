@@ -1,0 +1,348 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05938A97F6CCBFAB9DB56A47 /* PhotoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D8D18C7EA03C0383839AF6 /* PhotoCard.swift */; };
+		13FD4DCB66F9EF39174C3BD6 /* ImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFE3757B6A6F2E100225189 /* ImageService.swift */; };
+		3B6B9E08378205E982574704 /* TriModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AC688EE1439AF1E236B790 /* TriModel.swift */; };
+		6F07B9CEF202285BAE211493 /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC50011BAAD8750DB69EAD5 /* FilterSheet.swift */; };
+		87C3EB8D12D2C6B6A243A234 /* AssetSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846BABE27C8B6D56159D87E4 /* AssetSize.swift */; };
+		9FEA28079B4F6FE050323BFD /* TriPhotosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7165E72F9A05CBA79F91D7FC /* TriPhotosApp.swift */; };
+		AE66D825FFE9F4280A0F5B26 /* BasketStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD685D2C13B59025E15E858 /* BasketStore.swift */; };
+		B69D24FBF81E5A20A9BB1FCC /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94F2D755507F74B43D89C8CF /* AuthView.swift */; };
+		C1087F5B7C9E3E55D3E2A80D /* PhotoFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EF48C670AC9AB7BFC2C316 /* PhotoFilter.swift */; };
+		C4CB79152134869F88B69FB8 /* TriView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3023423F6DB51C271E6EF9C /* TriView.swift */; };
+		E13688A9D08370B71BE8872F /* ShareSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A503F53B5388003EF9F5C615 /* ShareSupport.swift */; };
+		EE43F4A9708F6B55C89C6788 /* BasketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E65B0EB98420E892517F8B5 /* BasketView.swift */; };
+		F401413EAA0DD079ABA8F8A9 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 381D40DBDDB293E356F65FA3 /* RootView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		381D40DBDDB293E356F65FA3 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4E65B0EB98420E892517F8B5 /* BasketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasketView.swift; sourceTree = "<group>"; };
+		70AC688EE1439AF1E236B790 /* TriModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriModel.swift; sourceTree = "<group>"; };
+		7165E72F9A05CBA79F91D7FC /* TriPhotosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriPhotosApp.swift; sourceTree = "<group>"; };
+		71D8D18C7EA03C0383839AF6 /* PhotoCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCard.swift; sourceTree = "<group>"; };
+		79EF48C670AC9AB7BFC2C316 /* PhotoFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoFilter.swift; sourceTree = "<group>"; };
+		7E0A08205DD1DCFE98CA7A2F /* TriPhotos.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TriPhotos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7EC50011BAAD8750DB69EAD5 /* FilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterSheet.swift; sourceTree = "<group>"; };
+		846BABE27C8B6D56159D87E4 /* AssetSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetSize.swift; sourceTree = "<group>"; };
+		94F2D755507F74B43D89C8CF /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		A503F53B5388003EF9F5C615 /* ShareSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSupport.swift; sourceTree = "<group>"; };
+		ABFE3757B6A6F2E100225189 /* ImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageService.swift; sourceTree = "<group>"; };
+		CBD685D2C13B59025E15E858 /* BasketStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasketStore.swift; sourceTree = "<group>"; };
+		D3023423F6DB51C271E6EF9C /* TriView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1E9FC781DA329A21EB70C8BC /* TriPhotos */ = {
+			isa = PBXGroup;
+			children = (
+				846BABE27C8B6D56159D87E4 /* AssetSize.swift */,
+				94F2D755507F74B43D89C8CF /* AuthView.swift */,
+				CBD685D2C13B59025E15E858 /* BasketStore.swift */,
+				4E65B0EB98420E892517F8B5 /* BasketView.swift */,
+				7EC50011BAAD8750DB69EAD5 /* FilterSheet.swift */,
+				ABFE3757B6A6F2E100225189 /* ImageService.swift */,
+				71D8D18C7EA03C0383839AF6 /* PhotoCard.swift */,
+				79EF48C670AC9AB7BFC2C316 /* PhotoFilter.swift */,
+				381D40DBDDB293E356F65FA3 /* RootView.swift */,
+				A503F53B5388003EF9F5C615 /* ShareSupport.swift */,
+				70AC688EE1439AF1E236B790 /* TriModel.swift */,
+				7165E72F9A05CBA79F91D7FC /* TriPhotosApp.swift */,
+				D3023423F6DB51C271E6EF9C /* TriView.swift */,
+			);
+			path = TriPhotos;
+			sourceTree = "<group>";
+		};
+		618881F278C882478258627A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7E0A08205DD1DCFE98CA7A2F /* TriPhotos.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		74A316CA42A3C7C5C403E103 = {
+			isa = PBXGroup;
+			children = (
+				1E9FC781DA329A21EB70C8BC /* TriPhotos */,
+				618881F278C882478258627A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E940077868B18E147F0A4762 /* TriPhotos */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE76FE334295DFE403EC5321 /* Build configuration list for PBXNativeTarget "TriPhotos" */;
+			buildPhases = (
+				9E00B677501D2E046FF464F1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TriPhotos;
+			packageProductDependencies = (
+			);
+			productName = TriPhotos;
+			productReference = 7E0A08205DD1DCFE98CA7A2F /* TriPhotos.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1846A3B8FAE7621563E2BA9A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E940077868B18E147F0A4762 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8C011AC4E714624ADAA876CF /* Build configuration list for PBXProject "TriPhotos" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 74A316CA42A3C7C5C403E103;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 618881F278C882478258627A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E940077868B18E147F0A4762 /* TriPhotos */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9E00B677501D2E046FF464F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87C3EB8D12D2C6B6A243A234 /* AssetSize.swift in Sources */,
+				B69D24FBF81E5A20A9BB1FCC /* AuthView.swift in Sources */,
+				AE66D825FFE9F4280A0F5B26 /* BasketStore.swift in Sources */,
+				EE43F4A9708F6B55C89C6788 /* BasketView.swift in Sources */,
+				6F07B9CEF202285BAE211493 /* FilterSheet.swift in Sources */,
+				13FD4DCB66F9EF39174C3BD6 /* ImageService.swift in Sources */,
+				05938A97F6CCBFAB9DB56A47 /* PhotoCard.swift in Sources */,
+				C1087F5B7C9E3E55D3E2A80D /* PhotoFilter.swift in Sources */,
+				F401413EAA0DD079ABA8F8A9 /* RootView.swift in Sources */,
+				E13688A9D08370B71BE8872F /* ShareSupport.swift in Sources */,
+				3B6B9E08378205E982574704 /* TriModel.swift in Sources */,
+				9FEA28079B4F6FE050323BFD /* TriPhotosApp.swift in Sources */,
+				C4CB79152134869F88B69FB8 /* TriView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		29FB36DA9089D4DE35921B86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6634C6FE6E0AABCF64FCFFF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.charlesperso.triphotos;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		67056B418493571618AC086A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EB70760F8E2C11DDF9DFF050 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.charlesperso.triphotos;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8C011AC4E714624ADAA876CF /* Build configuration list for PBXProject "TriPhotos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67056B418493571618AC086A /* Debug */,
+				29FB36DA9089D4DE35921B86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE76FE334295DFE403EC5321 /* Build configuration list for PBXNativeTarget "TriPhotos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6634C6FE6E0AABCF64FCFFF9 /* Debug */,
+				EB70760F8E2C11DDF9DFF050 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1846A3B8FAE7621563E2BA9A /* Project object */;
+}
